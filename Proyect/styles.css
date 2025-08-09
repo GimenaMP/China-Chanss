@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #2d3748;
+    overflow-x: hidden;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #8B4513;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #8B4513;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(26, 32, 44, 0.95), rgba(45, 55, 72, 0.9), rgba(139, 69, 19, 0.8)),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="bamboo" width="120" height="200" patternUnits="userSpaceOnUse"><rect width="120" height="200" fill="%23654321"/><g stroke="%23D4AF37" stroke-width="3" fill="none" opacity="0.2"><path d="M20 0 L20 200 M40 20 L40 180 M60 10 L60 190"/><circle cx="20" cy="40" r="2" fill="%23D4AF37"/><circle cx="20" cy="80" r="2" fill="%23D4AF37"/><circle cx="20" cy="120" r="2" fill="%23D4AF37"/><circle cx="20" cy="160" r="2" fill="%23D4AF37"/></g></pattern><pattern id="mountains" width="400" height="200" patternUnits="userSpaceOnUse"><rect width="400" height="200" fill="transparent"/><path d="M0 150 L100 50 L200 100 L300 30 L400 80 L400 200 L0 200 Z" fill="%23708090" opacity="0.15"/><path d="M50 180 L150 80 L250 130 L350 60 L400 110 L400 200 L0 200 Z" fill="%23778899" opacity="0.1"/></pattern></defs><rect width="1200" height="800" fill="url(%23bamboo)"/><rect width="1200" height="800" fill="url(%23mountains)"/></svg>');
+    background-size: cover, 400px 300px, 800px 400px;
+    background-position: center, left, right;
+    background-repeat: no-repeat, repeat, repeat-x;
+    animation: gradientShift 8s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><g opacity="0.1"><circle cx="200" cy="150" r="80" fill="none" stroke="%23FFD700" stroke-width="2"/><path d="M180 130 Q200 110 220 130 Q200 150 180 130" fill="%23FFD700"/><circle cx="1000" cy="200" r="60" fill="none" stroke="%23FF6B6B" stroke-width="2"/><path d="M980 180 L1020 180 M1000 160 L1000 200 M985 165 L1015 195 M1015 165 L985 195" stroke="%23FF6B6B" stroke-width="2"/><g transform="translate(600,400)"><circle r="100" fill="none" stroke="%23FF69B4" stroke-width="1" opacity="0.5"/><path d="M-50 0 Q0 -30 50 0 Q0 30 -50 0" fill="%23FF69B4" opacity="0.3"/></g></g></svg>');
+    opacity: 0.4;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(45deg, #8B4513, #D4AF37);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.4);
+    animation: float 3s ease-in-out infinite;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+}
+
+/* Floating Elements */
+.floating-element {
+    position: absolute;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-element:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-element:nth-child(2) {
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.floating-element:nth-child(3) {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+/* About Section */
+.about {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, rgba(249, 250, 251, 0.98), rgba(243, 244, 246, 0.95)),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="temple" width="300" height="200" patternUnits="userSpaceOnUse"><rect width="300" height="200" fill="transparent"/><g opacity="0.05" fill="%238B4513"><path d="M50 180 L50 120 L80 100 L220 100 L250 120 L250 180 Z"/><rect x="70" y="120" width="160" height="60" fill="%23A0522D"/><path d="M40 100 Q150 80 260 100" stroke="%23654321" stroke-width="3" fill="none"/><circle cx="150" cy="140" r="8" fill="%23D4AF37"/></g></pattern><pattern id="cherry" width="200" height="150" patternUnits="userSpaceOnUse"><rect width="200" height="150" fill="transparent"/><g opacity="0.04"><circle cx="50" cy="40" r="3" fill="%23E5E7EB"/><circle cx="55" cy="45" r="2" fill="%23E5E7EB"/><circle cx="45" cy="48" r="2" fill="%23E5E7EB"/><path d="M50 40 Q60 30 70 40" stroke="%236B7280" stroke-width="1" fill="none"/><circle cx="150" cy="100" r="3" fill="%23E5E7EB"/><circle cx="155" cy="105" r="2" fill="%23E5E7EB"/><circle cx="145" cy="108" r="2" fill="%23E5E7EB"/><path d="M150 100 Q160 90 170 100" stroke="%236B7280" stroke-width="1" fill="none"/></g></pattern></defs><rect width="1200" height="600" fill="url(%23temple)"/><rect width="1200" height="600" fill="url(%23cherry)"/></svg>');
+    background-size: cover, 600px 400px, 400px 300px;
+    background-position: center, left top, right bottom;
+    background-repeat: no-repeat, repeat, repeat;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, #8B4513, #D4AF37);
+    border-radius: 2px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a5568;
+}
+
+.about-text h3 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.about-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.85), rgba(212, 175, 55, 0.7));
+    z-index: 1;
+}
+
+.chinese-pattern {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(45deg, #8B4513, #D4AF37);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pattern-text {
+    color: white;
+    font-size: 3rem;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Features Section */
+.features {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 250, 251, 0.95)),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="dragons" width="400" height="300" patternUnits="userSpaceOnUse"><rect width="400" height="300" fill="transparent"/><g opacity="0.03" stroke="%238B4513" stroke-width="2" fill="none"><path d="M50 150 Q100 100 150 150 Q200 200 250 150 Q300 100 350 150"/><circle cx="100" cy="125" r="8"/><circle cx="200" cy="175" r="8"/><circle cx="300" cy="125" r="8"/></g></pattern><pattern id="lanterns" width="150" height="200" patternUnits="userSpaceOnUse"><rect width="150" height="200" fill="transparent"/><g opacity="0.025"><ellipse cx="75" cy="100" rx="25" ry="35" fill="%238B4513"/><rect x="70" y="80" width="10" height="15" fill="%23D4AF37"/><path d="M50 100 L100 100" stroke="%238B4513" stroke-width="1"/><path d="M55 110 L95 110" stroke="%238B4513" stroke-width="1"/><path d="M60 120 L90 120" stroke="%238B4513" stroke-width="1"/></g></pattern></defs><rect width="1200" height="800" fill="url(%23dragons)"/><rect width="1200" height="800" fill="url(%23lanterns)"/></svg>');
+    background-size: cover, 800px 600px, 300px 400px;
+    background-position: center, left center, right center;
+    background-repeat: no-repeat, repeat, repeat;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(249, 250, 251, 0.8));
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 69, 19, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, rgba(26, 32, 44, 0.98), rgba(45, 55, 72, 0.95)),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="waves" width="200" height="100" patternUnits="userSpaceOnUse"><rect width="200" height="100" fill="transparent"/><g opacity="0.08" stroke="%23D4AF37" stroke-width="2" fill="none"><path d="M0 50 Q50 30 100 50 Q150 70 200 50"/><path d="M0 70 Q50 50 100 70 Q150 90 200 70"/></g></pattern><pattern id="coins" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="transparent"/><g opacity="0.06"><circle cx="50" cy="50" r="15" fill="none" stroke="%23D4AF37" stroke-width="2"/><rect x="45" y="45" width="10" height="10" fill="none" stroke="%23D4AF37" stroke-width="1"/></g></pattern></defs><rect width="1200" height="400" fill="url(%23waves)"/><rect width="1200" height="400" fill="url(%23coins)"/></svg>');
+    background-size: cover, 400px 200px, 200px 200px;
+    background-position: center, left, right;
+    background-repeat: no-repeat, repeat, repeat;
+    color: white;
+    padding: 3rem 0 2rem;
+    text-align: center;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #D4AF37;
+}
+
+.footer-section p, .footer-section a {
+    color: #cbd5e0;
+    text-decoration: none;
+    line-height: 1.6;
+}
+
+.footer-section a:hover {
+    color: #D4AF37;
+}
+
+.copyright {
+    border-top: 1px solid #4a5568;
+    padding-top: 2rem;
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .nav-container {
+        padding: 0 1rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+}
